@@ -3,6 +3,9 @@ import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { server } from '@/test/server';
 
+// jsdom doesn't implement scrolling which React Router's `ScrollRestoration` uses
+window.scrollTo = () => {};
+
 beforeAll(() => {
   server.listen({ onUnhandledFrame: 'error' });
 });
