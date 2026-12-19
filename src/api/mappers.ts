@@ -1,9 +1,4 @@
-import type {
-  TvMazeCastMember,
-  TvMazeSeason,
-  TvMazeShow,
-  TvMazeShowDetails,
-} from './tvmaze.types';
+import type { TvMazeCastMember, TvMazeSeason, TvMazeShow, TvMazeShowDetails } from './tvmaze.types';
 import type { CastMember, Season, Show, ShowDetails } from '@/types/show';
 import { htmlToText } from '@/utils/htmlToText';
 
