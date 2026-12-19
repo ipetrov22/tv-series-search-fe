@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
-import { API_URL } from '@/api/client';
-import { getShowDetails, searchShows } from '@/api/tvmaze';
+import { API_URL } from './client';
+import { getShowDetails, searchShows } from './tvmaze';
 import { tvMazeSearchResults, tvMazeShowDetails } from '@/test/fixtures';
 import { server } from '@/test/server';
 

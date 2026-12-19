@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { htmlToText } from '@/utils/htmlToText';
+import { htmlToText } from './htmlToText';
 
 describe('htmlToText', () => {
   it('removes tags and decodes entities', () => {

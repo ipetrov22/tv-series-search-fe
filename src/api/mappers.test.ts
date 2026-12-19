@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toShow, toShowDetails } from '@/api/mappers';
+import { toShow, toShowDetails } from './mappers';
 import { tvMazeShowDetails } from '@/test/fixtures';
 
 describe('toShow', () => {

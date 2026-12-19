@@ -1,4 +1,4 @@
-import { ApiError, type ApiErrorKind } from '@/api/ApiError';
+import { ApiError, type ApiErrorKind } from './ApiError';
 
 export const API_URL = 'https://api.tvmaze.com';
 const REQUEST_TIMEOUT_MS = 15_000;

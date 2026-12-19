@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import styles from '@/components/StatusMessage/StatusMessage.module.scss';
 
 type StatusMessageProps = {
   title: string;
@@ -8,8 +7,8 @@ type StatusMessageProps = {
 
 export function StatusMessage({ title, children }: StatusMessageProps) {
   return (
-    <div className={styles.message}>
-      <h1>{title}</h1>
+    <div className="flex flex-col items-center gap-4 py-12 text-center">
+      <h1 className="text-3xl font-bold">{title}</h1>
       {children}
     </div>
   );

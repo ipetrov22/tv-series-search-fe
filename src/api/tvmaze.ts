@@ -1,6 +1,6 @@
-import { fetchJson } from '@/api/client';
-import { toShow, toShowDetails } from '@/api/mappers';
-import type { TvMazeSearchResult, TvMazeShowDetails } from '@/api/tvmaze.types';
+import { fetchJson } from './client';
+import { toShow, toShowDetails } from './mappers';
+import type { TvMazeSearchResult, TvMazeShowDetails } from './tvmaze.types';
 import type { Show, ShowDetails } from '@/types/show';
 
 export async function searchShows(query: string, signal?: AbortSignal): Promise<Show[]> {

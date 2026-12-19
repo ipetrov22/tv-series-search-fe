@@ -3,7 +3,7 @@ import type {
   TvMazeSeason,
   TvMazeShow,
   TvMazeShowDetails,
-} from '@/api/tvmaze.types';
+} from './tvmaze.types';
 import type { CastMember, Season, Show, ShowDetails } from '@/types/show';
 import { htmlToText } from '@/utils/htmlToText';
 

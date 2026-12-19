@@ -1,17 +1,16 @@
 import { Link, Outlet, ScrollRestoration } from 'react-router';
-import styles from '@/components/Layout/Layout.module.scss';
 
 export function Layout() {
   return (
     <>
-      <header className={styles.header}>
-        <div className={styles.container}>
-          <Link to="/" className={styles.logo}>
+      <header className="border-b border-border bg-surface">
+        <div className="mx-auto max-w-6xl p-4 sm:px-6">
+          <Link to="/" className="text-lg font-bold hover:text-accent">
             TV Series Search
           </Link>
         </div>
       </header>
-      <main className={styles.container}>
+      <main className="mx-auto max-w-6xl p-4 sm:px-6">
         <Outlet />
       </main>
       <ScrollRestoration />

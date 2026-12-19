@@ -1,6 +1,6 @@
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
-import { API_URL, fetchJson } from '@/api/client';
+import { API_URL, fetchJson } from './client';
 import { server } from '@/test/server';
 
 const TEST_URL = `${API_URL}/test`;
