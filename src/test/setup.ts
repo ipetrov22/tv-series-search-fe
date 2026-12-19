@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll } from 'vitest';
-import { server } from '@/test/server';
+import { server } from './server';
 
 // jsdom doesn't implement scrolling which React Router's `ScrollRestoration` uses
 window.scrollTo = () => {};

@@ -1,5 +1,5 @@
 import type { RouteObject } from 'react-router';
-import { Layout } from '@/components/Layout/Layout';
+import { Layout } from '@/components/Layout';
 import { ErrorPage } from '@/pages/ErrorPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { SearchPage } from '@/pages/SearchPage/SearchPage';
