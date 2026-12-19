@@ -1,5 +1,5 @@
 import { ErrorMessage } from '@/components/ErrorMessage';
-import { ShowCard } from './ShowCard';
+import { ShowList } from './ShowList';
 import { useShowSearch } from './useShowSearch';
 
 type SearchResultsProps = {
@@ -19,16 +19,7 @@ export function SearchResults({ query }: SearchResultsProps) {
       <output className="text-muted">
         {isSearching ? 'Searching…' : getResultsText(shows.length, query)}
       </output>
-      <ul
-        data-outdated={isPlaceholderData}
-        className="grid gap-4 transition-opacity data-[outdated=true]:opacity-50 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {shows?.map((show) => (
-          <li key={show.id}>
-            <ShowCard show={show} />
-          </li>
-        ))}
-      </ul>
+      {shows && <ShowList shows={shows} isOutdated={isPlaceholderData} />}
     </>
   );
 }
@@ -38,5 +29,5 @@ function getResultsText(count: number, query: string) {
     return `No series found for “${query}”. Check the spelling or try another title.`;
   }
 
-  return `${count} ${count === 1 ? 'result' : 'results'} for “${query}”`;
+  return `Best matches for “${query}”`;
 }

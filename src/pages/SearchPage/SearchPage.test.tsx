@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { API_URL } from '@/api/client';
-import { tvMazeSearchResults } from '@/test/fixtures';
+import { tvMazeSearchResults, tvMazeShowDetails } from '@/test/fixtures';
 import { renderRoute } from '@/test/renderRoute';
 import { server } from '@/test/server';
 import { onlineManager } from '@tanstack/react-query';
@@ -11,6 +11,22 @@ import { onlineManager } from '@tanstack/react-query';
 const SEARCH_URL = `${API_URL}/search/shows`;
 
 describe('SearchPage', () => {
+  beforeEach(() => {
+    server.use(http.get(`${API_URL}/shows`, () => HttpResponse.json([tvMazeShowDetails])));
+  });
+
+  it('suggests top-rated shows until the user searches', async () => {
+    server.use(http.get(SEARCH_URL, () => HttpResponse.json([])));
+    renderRoute('/');
+    expect(screen.getByRole('heading', { name: 'Top-rated picks' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Breaking Bad' })).toBeInTheDocument();
+
+    await userEvent.type(screen.getByRole('searchbox'), 'heisenberg');
+
+    expect(await screen.findByText(/No series found/)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Top-rated picks' })).not.toBeInTheDocument();
+  });
+
   it('searches once the user stops typing', async () => {
     const receivedQueries: (string | null)[] = [];
     server.use(
@@ -23,7 +39,7 @@ describe('SearchPage', () => {
 
     await userEvent.type(screen.getByRole('searchbox', { name: 'Series title' }), 'breaking bad');
 
-    expect(await screen.findByText('8 results for “breaking bad”')).toBeInTheDocument();
+    expect(await screen.findByText('Best matches for “breaking bad”')).toBeInTheDocument();
     expect(receivedQueries).toEqual(['breaking bad']);
     expect(router.state.location.search).toBe('?q=breaking+bad');
   });
@@ -62,7 +78,7 @@ describe('SearchPage', () => {
     server.use(http.get(SEARCH_URL, () => HttpResponse.json(tvMazeSearchResults)));
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
 
-    expect(await screen.findByText('8 results for “breaking bad”')).toBeInTheDocument();
+    expect(await screen.findByText('Best matches for “breaking bad”')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -74,6 +90,6 @@ describe('SearchPage', () => {
 
     onlineManager.setOnline(true);
 
-    expect(await screen.findByText('8 results for “breaking bad”')).toBeInTheDocument();
+    expect(await screen.findByText('Best matches for “breaking bad”')).toBeInTheDocument();
   });
 });
