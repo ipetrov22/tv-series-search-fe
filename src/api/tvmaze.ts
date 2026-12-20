@@ -1,3 +1,4 @@
+import { ApiError } from './ApiError';
 import { fetchJson } from './client';
 import { toShow, toShowDetails } from './mappers';
 import type { TvMazeSearchResult, TvMazeShow, TvMazeShowDetails } from './tvmaze.types';
@@ -23,6 +24,11 @@ export async function getTopRatedShows(signal?: AbortSignal): Promise<Show[]> {
 }
 
 export async function getShowDetails(id: number, signal?: AbortSignal): Promise<ShowDetails> {
+  // Non-numeric id gets blocked by the browser and looks like a network error
+  if (Number.isNaN(id)) {
+    throw new ApiError('notFound');
+  }
+
   const show = await fetchJson<TvMazeShowDetails>(
     `/shows/${id}?embed[]=cast&embed[]=seasons`,
     signal,

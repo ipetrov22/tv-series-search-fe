@@ -55,12 +55,17 @@ describe('SearchPage', () => {
   });
 
   it('opens the details of a show', async () => {
-    server.use(http.get(SEARCH_URL, () => HttpResponse.json(tvMazeSearchResults)));
-    const router = renderRoute('/?q=breaking+bad');
+    server.use(
+      http.get(SEARCH_URL, () => HttpResponse.json(tvMazeSearchResults)),
+      http.get(`${API_URL}/shows/169`, () => HttpResponse.json(tvMazeShowDetails)),
+    );
+    renderRoute('/?q=breaking+bad');
 
     await userEvent.click(await screen.findByRole('link', { name: /^Breaking Bad 2008/ }));
 
-    expect(router.state.location.pathname).toBe('/shows/169');
+    expect(
+      await screen.findByRole('heading', { name: 'Breaking Bad', level: 1 }),
+    ).toBeInTheDocument();
   });
 
   it('tells the user when nothing was found', async () => {
