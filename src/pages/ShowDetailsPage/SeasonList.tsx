@@ -21,7 +21,7 @@ export function SeasonList({ seasons }: SeasonListProps) {
 }
 
 function getSeasonInfo({ premiered, episodeCount }: Season) {
-  const year = premiered?.slice(0, 4) ?? 'Not yet aired';
+  const year = premiered?.slice(0, 4) ?? 'Date unknown';
 
   if (!episodeCount) {
     return year;

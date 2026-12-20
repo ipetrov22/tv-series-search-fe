@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ApiError } from '@/api/ApiError';
 import { ErrorMessage } from '@/components/ErrorMessage';
+import { LoadingMessage } from '@/components/LoadingMessage';
 import { StatusMessage } from '@/components/StatusMessage';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { CastList } from './CastList';
@@ -38,5 +39,5 @@ export function ShowDetailsPage() {
     return <ErrorMessage error={error} onRetry={refetch} />;
   }
 
-  return <output className="text-muted">Loading…</output>;
+  return <LoadingMessage />;
 }
