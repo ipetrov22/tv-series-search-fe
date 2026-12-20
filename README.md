@@ -59,7 +59,7 @@ src/
 ## Technical decisions
 
 - **TanStack Query** handles caching, retries and cancelling outdated requests. Small `fetch` client adds a timeout and turns failures into typed errors, so each one gets its respective message.
-- **API responses are converted to the app's own types** in `api/mappers.ts`. Components don't depend on the TVmaze format. This would allow API provider switching in the feature easiy by changing only the mapping strategy.
+- **API responses are converted to the app's own types** in `api/mappers.ts`. Components don't depend on the TVmaze format. This would allow API provider switching in the future easily by changing mostly the mapping strategy.
 - **The URL holds the search term** instead of component state, so refreshing, sharing a link and going back all work.
 - **Descriptions are converted to plain text.** TVmaze sends them as HTML and this avoids injecting it into the page. Another possible solution is a parsing library that safely handles HTML, but it's overkill for our use case.
 - **Tests run against saved TVmaze responses** using MSW. They go through the real routes and the `fetch` client and never call the real API.
@@ -71,6 +71,8 @@ src/
 
 ## With more time
 
+I focused on the required features and tests, with more time I'd consider:
+
 - Saving favorite series and organising them into lists, stored in the browser
 - Skeleton placeholders instead of a spinner for loading state
 - Browsing all series, with a "Load more" button
@@ -78,3 +80,7 @@ src/
 - Checking API responses at runtime with Zod
 - End-to-end tests with Playwright
 - Design overhaul
+
+## Working with AI
+
+See [AI_WORKFLOW.md](./AI_WORKFLOW.md) for how I'd approach this task with AI tools.
