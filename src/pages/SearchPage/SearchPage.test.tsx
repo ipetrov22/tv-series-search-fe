@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -87,14 +87,16 @@ describe('SearchPage', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('waits for the connection instead of showing no results when offline', async () => {
+  it('waits for the connection when offline', async () => {
     server.use(http.get(SEARCH_URL, () => HttpResponse.json(tvMazeSearchResults)));
     onlineManager.setOnline(false);
     renderRoute('/?q=breaking+bad');
+    expect(screen.getByText(/You're offline/)).toBeInTheDocument();
     expect(screen.getByText('Searching…')).toBeInTheDocument();
 
-    onlineManager.setOnline(true);
+    act(() => onlineManager.setOnline(true));
 
     expect(await screen.findByText('Best matches for “breaking bad”')).toBeInTheDocument();
+    expect(screen.queryByText(/You're offline/)).not.toBeInTheDocument();
   });
 });

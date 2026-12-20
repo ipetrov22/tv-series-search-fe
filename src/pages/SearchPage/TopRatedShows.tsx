@@ -1,4 +1,5 @@
 import { ErrorMessage } from '@/components/ErrorMessage';
+import { LoadingMessage } from '@/components/LoadingMessage';
 import { ShowList } from './ShowList';
 import { useTopRatedShows } from './useTopRatedShows';
 
@@ -12,7 +13,7 @@ export function TopRatedShows() {
   return (
     <>
       <h2 className="text-xl font-bold">Top-rated picks</h2>
-      {shows ? <ShowList shows={shows} /> : <output className="text-muted">Loading…</output>}
+      {shows ? <ShowList shows={shows} /> : <LoadingMessage />}
     </>
   );
 }

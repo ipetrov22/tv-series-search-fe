@@ -1,4 +1,5 @@
 import { ErrorMessage } from '@/components/ErrorMessage';
+import { LoadingMessage } from '@/components/LoadingMessage';
 import { ShowList } from './ShowList';
 import { useShowSearch } from './useShowSearch';
 
@@ -16,9 +17,11 @@ export function SearchResults({ query }: SearchResultsProps) {
 
   return (
     <>
-      <output className="text-muted">
-        {isSearching ? 'Searching…' : getResultsText(shows.length, query)}
-      </output>
+      {isSearching ? (
+        <LoadingMessage text="Searching…" />
+      ) : (
+        <output className="text-muted">{getResultsText(shows.length, query)}</output>
+      )}
       {shows && <ShowList shows={shows} isOutdated={isPlaceholderData} />}
     </>
   );
