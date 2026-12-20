@@ -1,9 +1,10 @@
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { ApiError } from '@/api/ApiError';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { LoadingMessage } from '@/components/LoadingMessage';
 import { StatusMessage } from '@/components/StatusMessage';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { BackButton } from './BackButton';
 import { CastList } from './CastList';
 import { SeasonList } from './SeasonList';
 import { ShowOverview } from './ShowOverview';
@@ -11,7 +12,21 @@ import { useShowDetails } from './useShowDetails';
 
 export function ShowDetailsPage() {
   const { showId } = useParams();
-  const { data: show, error, refetch } = useShowDetails(Number(showId));
+
+  return (
+    <>
+      <BackButton />
+      <ShowDetailsContent showId={Number(showId)} />
+    </>
+  );
+}
+
+type ShowDetailsContentProps = {
+  showId: number;
+};
+
+function ShowDetailsContent({ showId }: ShowDetailsContentProps) {
+  const { data: show, error, refetch } = useShowDetails(showId);
   useDocumentTitle(show?.name);
 
   if (show) {
@@ -28,9 +43,6 @@ export function ShowDetailsPage() {
     return (
       <StatusMessage title="Series not found">
         <p>This series does not exist or is no longer available.</p>
-        <Link to="/" className="text-accent underline">
-          Go to search
-        </Link>
       </StatusMessage>
     );
   }
