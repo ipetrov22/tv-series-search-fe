@@ -73,13 +73,14 @@ src/
 
 I focused on the required features and tests, with more time I'd consider:
 
+- Searching by keywords, not only titles (e.g. finding "Andor" when searching for "Star Wars"). The API doesn't support this, so it would need a backend with its own search index or another API provider
 - Saving favorite series and organising them into lists, stored in the browser
 - Skeleton placeholders instead of a spinner for loading state
 - Browsing all series, with a "Load more" button
 - An episode list for each season
 - Checking API responses at runtime with Zod
 - End-to-end tests with Playwright
-- Design overhaul
+- Localisation. Series descriptions would mostly stay in English as that's what TVmaze provides, but an API with translations could return them based on the user's language through a language header
 
 ## Working with AI
 

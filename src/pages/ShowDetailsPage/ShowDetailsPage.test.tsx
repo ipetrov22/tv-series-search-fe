@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { API_URL } from '@/api/client';
-import { tvMazeShowDetails } from '@/test/fixtures';
+import { tvMazeShowDetails, tvMazeSearchResults } from '@/test/fixtures';
 import { renderRoute } from '@/test/renderRoute';
 import { server } from '@/test/server';
 
@@ -53,7 +53,6 @@ describe('ShowDetailsPage', () => {
     renderRoute(url);
 
     expect(await screen.findByRole('heading', { name: 'Series not found' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Go to search' })).toHaveAttribute('href', '/');
   });
 
   it('lets the user retry after an error', async () => {
@@ -65,5 +64,30 @@ describe('ShowDetailsPage', () => {
     await userEvent.click(retryButton);
 
     expect(await screen.findByRole('heading', { name: 'Breaking Bad' })).toBeInTheDocument();
+  });
+
+  it('goes back to the previous search', async () => {
+    server.use(
+      http.get(`${API_URL}/search/shows`, () => HttpResponse.json(tvMazeSearchResults)),
+      http.get(SHOW_URL, () => HttpResponse.json(tvMazeShowDetails)),
+    );
+    renderRoute('/?q=breaking+bad');
+    await userEvent.click(await screen.findByRole('link', { name: /^Breaking Bad 2008/ }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Back to search' }));
+
+    expect(screen.getByRole('searchbox')).toHaveValue('breaking bad');
+  });
+
+  it('goes to the start page when opened from a direct link', async () => {
+    server.use(
+      http.get(`${API_URL}/shows`, () => HttpResponse.json([tvMazeShowDetails])),
+      http.get(SHOW_URL, () => HttpResponse.json(tvMazeShowDetails)),
+    );
+    renderRoute('/shows/169');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Back to search' }));
+
+    expect(await screen.findByRole('heading', { name: 'Top-rated picks' })).toBeInTheDocument();
   });
 });
